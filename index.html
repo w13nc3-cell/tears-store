@@ -3,87 +3,63 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TEARS GILLA — Официальный портал сообщества</title>
+<title>TEARS — Официальный портал игры</title>
 <style>
   @import url('https://googleapis.com');
   :root {
-    --bg: #0f1319;
-    --bg-card: #161b24;
-    --bg-card-hover: #1c232f;
-    --bg-nav: #121720;
-    --border: rgba(255, 255, 255, 0.07);
-    --blue: #1d9bf0;
-    --blue-hover: #1a8cd8;
-    --green: #22c55e;
-    --gold: #f59e0b;
-    --text: #f1f5f9;
-    --muted: #8b95a5;
+    --bg: #0f1319; --bg-card: #161b24; --bg-card-hover: #1c232f;
+    --border: rgba(255, 255, 255, 0.07); --blue: #1d9bf0; --blue-hover: #1a8cd8;
+    --green: #22c55e; --gold: #f59e0b; --text: #f1f5f9; --muted: #8b95a5;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, sans-serif; }
   body { background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
 
-  /* ВЕРХНЯЯ ШАПКА */
   .navbar {
     position: sticky; top: 0; z-index: 100;
     background: rgba(18, 23, 32, 0.92); backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-    height: 62px; padding: 0 24px;
+    border-bottom: 1px solid var(--border); height: 62px; padding: 0 24px;
     display: flex; align-items: center; justify-content: space-between;
   }
   .brand { font-size: 18px; font-weight: 800; letter-spacing: 1.5px; cursor: pointer; text-transform: uppercase; }
   .brand span { color: var(--blue); }
   .nav-right { display: flex; align-items: center; gap: 18px; position: relative; }
-  .icon-btn { background: none; border: none; color: var(--muted); font-size: 18px; cursor: pointer; padding: 6px; transition: 0.15s; }
+  .icon-btn { background: none; border: none; color: var(--muted); font-size: 18px; cursor: pointer; padding: 6px; }
   .icon-btn:hover { color: #fff; }
   .user-btn {
-    display: flex; align-items: center; gap: 10px;
-    background: #1b222e; border: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px; background: #1b222e; border: 1px solid var(--border);
     padding: 5px 12px 5px 6px; border-radius: 6px; cursor: pointer; color: #fff; font-weight: 700; font-size: 13px;
   }
   .avatar-sm {
-    width: 28px; height: 28px; border-radius: 4px;
-    background: linear-gradient(135deg, #1d9bf0, #3b82f6);
+    width: 28px; height: 28px; border-radius: 4px; background: linear-gradient(135deg, #1d9bf0, #3b82f6);
     display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;
   }
-
-  /* ВЫПАДАЮЩЕЕ МЕНЮ ПРОФИЛЯ */
   .dropdown {
     display: none; position: absolute; right: 0; top: 52px; width: 220px;
     background: #1b222e; border: 1px solid var(--border); border-radius: 8px;
     box-shadow: 0 12px 32px rgba(0,0,0,0.6); overflow: hidden; z-index: 120;
   }
   .dropdown.open { display: block; }
-  .drop-item {
-    padding: 12px 16px; font-size: 14px; color: var(--text); cursor: pointer;
-    display: flex; align-items: center; gap: 10px; transition: 0.12s;
-  }
+  .drop-item { padding: 12px 16px; font-size: 14px; color: var(--text); cursor: pointer; display: flex; align-items: center; gap: 10px; }
   .drop-item:hover { background: #252e3e; }
 
-  /* ПОЛНОЭКРАННОЕ МЕНЮ (ГАМБУРГЕР) */
   .mega-menu {
     display: none; position: fixed; inset: 62px 0 0 0; background: #11161f; z-index: 95;
     padding: 28px 24px; overflow-y: auto;
   }
   .mega-menu.open { display: block; }
   .mega-inner { max-width: 1040px; margin: 0 auto; }
-  .mega-active {
-    background: #232b38; color: var(--blue); padding: 14px 18px; border-radius: 8px;
-    font-weight: 700; font-size: 14px; margin-bottom: 28px; cursor: pointer;
-  }
+  .mega-active { background: #232b38; color: var(--blue); padding: 14px 18px; border-radius: 8px; font-weight: 700; font-size: 14px; margin-bottom: 28px; cursor: pointer; }
   .mega-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; }
   .mega-col h4 { font-size: 11px; color: var(--muted); letter-spacing: 1px; margin-bottom: 14px; text-transform: uppercase; }
   .mega-link { padding: 10px 0; font-size: 15px; font-weight: 700; color: #fff; cursor: pointer; display: flex; align-items: center; gap: 10px; }
   .mega-link:hover { color: var(--blue); }
 
-  /* КОНТЕЙНЕРЫ И ВКЛАДКИ */
   .view { display: none; }
   .view.active { display: block; }
   .container { max-width: 1120px; margin: 0 auto; padding: 32px 24px; }
 
-  /* HERO-БЛОК НА ГЛАВНОЙ */
   .hero {
-    background: radial-gradient(circle at 75% 30%, rgba(29, 155, 240, 0.16), transparent 60%),
-                linear-gradient(180deg, #151b26 0%, #0f1319 100%);
+    background: radial-gradient(circle at 75% 30%, rgba(29, 155, 240, 0.16), transparent 60%), linear-gradient(180deg, #151b26 0%, #0f1319 100%);
     border-bottom: 1px solid var(--border); padding: 56px 24px 40px;
   }
   .hero-inner { max-width: 1120px; margin: 0 auto; }
@@ -97,6 +73,7 @@
     font-weight: 700; font-size: 13px; letter-spacing: 0.5px; cursor: pointer; text-transform: uppercase;
   }
   .btn-primary:hover { background: var(--blue-hover); }
+  .btn-primary:disabled { background: #262f3d; color: #5c6778; cursor: not-allowed; }
   .btn-ghost { background: none; border: none; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; text-transform: uppercase; }
   .btn-ghost:hover { color: var(--blue); }
 
@@ -104,52 +81,40 @@
   .logged-links { display: flex; gap: 16px; margin-top: 6px; }
   .logged-links span { font-size: 11px; font-weight: 800; color: var(--blue); cursor: pointer; letter-spacing: 0.5px; }
 
-  /* СТАТИСТИКА ПОД HERO */
-  .stats-strip {
-    background: #121720; border-bottom: 1px solid var(--border); padding: 20px 24px;
-  }
+  .stats-strip { background: #121720; border-bottom: 1px solid var(--border); padding: 20px 24px; }
   .stats-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; }
   .stat-item small { display: block; font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 4px; text-transform: uppercase; }
   .stat-item strong { font-size: 22px; font-weight: 800; }
   .online-dot { color: var(--green); font-size: 18px; }
 
-  /* КАРТОЧКИ ПРОФИЛЯ И ВИТРИНЫ */
   .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
   .sec-head { font-size: 13px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin: 28px 0 14px; padding-left: 10px; border-left: 3px solid var(--blue); }
   .prof-top { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
   .avatar-lg {
-    width: 84px; height: 84px; border-radius: 10px;
-    background: linear-gradient(135deg, #1d9bf0, #0f172a);
+    width: 84px; height: 84px; border-radius: 10px; background: linear-gradient(135deg, #1d9bf0, #0f172a);
     display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 900;
   }
   .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; background: rgba(29,155,240,0.15); color: var(--blue); border: 1px solid rgba(29,155,240,0.3); }
-  .badge.vip { background: rgba(245,158,11,0.15); color: var(--gold); border-color: rgba(245,158,11,0.4); }
   .stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
   .shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-  .item-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; transition: 0.15s; }
+  .item-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
   .item-card:hover { background: var(--bg-card-hover); border-color: rgba(29,155,240,0.4); }
   .rarity-line { height: 3px; border-radius: 2px; margin-bottom: 14px; background: var(--blue); }
-  input.field {
-    background: #0d1117; border: 1px solid var(--border); color: #fff;
-    padding: 12px 14px; border-radius: 6px; font-size: 14px; outline: none; width: 100%;
-  }
+  input.field { background: #0d1117; border: 1px solid var(--border); color: #fff; padding: 12px 14px; border-radius: 6px; font-size: 14px; outline: none; width: 100%; }
   input.field:focus { border-color: var(--blue); }
 
-  /* МОДАЛЬНЫЕ ОКНА */
   .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 200; align-items: center; justify-content: center; padding: 16px; }
   .modal.open { display: flex; }
   .modal-card { background: #161b24; border: 1px solid var(--border); border-radius: 12px; padding: 26px; width: 100%; max-width: 420px; }
 </style>
 </head>
 <body>
-
-<!-- ВЕРХНИЙ НАВБАР -->
 <nav class="navbar">
-  <div class="brand" onclick="switchView('home')">TEARS<span>GILLA</span></div>
+  <div class="brand" onclick="switchView('home')">TEARS<span>PORTAL</span></div>
   <div class="nav-right">
     <button class="icon-btn" onclick="toggleMegaMenu()" title="Меню">☰</button>
-    <button class="icon-btn" onclick="switchView('donate')" title="Донат и награды">🎁</button>
-    <div class="user-btn" onclick="toggleDropdown()" id="navUserBox">
+    <button class="icon-btn" onclick="switchView('donate')" title="Магазин и донат">🎁</button>
+    <div class="user-btn" onclick="toggleDropdown()">
       <div class="avatar-sm" id="navAvatar">?</div>
       <span id="navUserName">ВОЙТИ</span>
       <span style="font-size:10px; color:var(--muted);">▾</span>
@@ -157,14 +122,13 @@
 
     <div class="dropdown" id="userDropdown">
       <div class="drop-item" onclick="switchView('profile')">👤 Мой профиль</div>
-      <div class="drop-item" onclick="switchView('donate')">💳 Кошелёк и Донат</div>
+      <div class="drop-item" onclick="switchView('donate')">💳 Магазин и донат</div>
       <div class="drop-item" onclick="openAuthModal()">🔑 Сменить аккаунт</div>
       <div class="drop-item" style="color:#ef4444;" onclick="logoutUser()">🚪 Выйти</div>
     </div>
   </div>
 </nav>
 
-<!-- ПОЛНОЭКРАННОЕ МЕНЮ -->
 <div class="mega-menu" id="megaMenu">
   <div class="mega-inner">
     <div class="mega-active" onclick="switchView('home')">⌂ ГЛАВНАЯ</div>
@@ -172,10 +136,10 @@
       <div class="mega-col">
         <h4>АККАУНТ</h4>
         <div class="mega-link" onclick="switchView('profile')">👤 МОЙ ПРОФИЛЬ</div>
-        <div class="mega-link" onclick="switchView('donate')">🛒 ТОРГОВАЯ ПЛОЩАДКА</div>
+        <div class="mega-link" onclick="switchView('donate')">🛒 МАГАЗИН И ДОНАТ</div>
       </div>
       <div class="mega-col">
-        <h4>ПРОЕКТ</h4>
+        <h4>ИГРА TEARS</h4>
         <div class="mega-link" onclick="downloadClient()">↓ СКАЧАТЬ КЛИЕНТ OBT</div>
         <div class="mega-link" onclick="switchView('donate')">💎 ПОДДЕРЖАТЬ ПРОЕКТ</div>
       </div>
@@ -183,27 +147,26 @@
   </div>
 </div>
 
-<!-- 1. ГЛАВНАЯ СТРАНИЦА -->
 <div class="view active" id="view-home">
   <section class="hero">
     <div class="hero-inner">
-      <div class="eyebrow">GILLA VR LEGACY · TEARS PORTAL</div>
-      <h1>Классическое VR-сообщество на ПК снова в сети.</h1>
-      <p>Мультиплеер, инвентарь, система ID, торговая площадка и новости сообщества в едином портале с привязкой к игровому аккаунту.</p>
+      <div class="eyebrow">TEARS · ОФИЦИАЛЬНЫЙ ПОРТАЛ ИГРЫ</div>
+      <h1>Добро пожаловать в мир TEARS.</h1>
+      <p>Добыча и переработка руды, мультиплеерные комнаты, гардероб и управление игровым профилем TearsOS в одном портале.</p>
       <div class="hero-btns">
-        <button class="btn-primary" onclick="downloadClient()">↓ СКАЧАТЬ КЛИЕНТ</button>
-        <button class="btn-ghost" onclick="switchView('donate')">ПОДДЕРЖАТЬ ПРОЕКТ →</button>
+        <button class="btn-primary" onclick="downloadClient()">↓ СКАЧАТЬ ИГРУ (OBT)</button>
+        <button class="btn-ghost" onclick="switchView('donate')">МАГАЗИН И ДОНАТ →</button>
       </div>
 
-      <div class="logged-bar" id="heroLoggedBar">
-        <div class="avatar-sm" style="width:42px; height:42px; font-size:18px;" id="heroAvatar">G</div>
+      <div class="logged-bar">
+        <div class="avatar-sm" style="width:42px; height:42px; font-size:18px;" id="heroAvatar">T</div>
         <div>
           <div style="font-size:11px; color:var(--muted); font-weight:700;" id="heroAuthSub">ГОСТЕВОЙ РЕЖИМ</div>
           <div style="font-size:15px; font-weight:800;" id="heroAuthNick">НЕ АВТОРИЗОВАН</div>
           <div class="logged-links">
             <span onclick="switchView('profile')">МОЙ ПРОФИЛЬ</span>
-            <span onclick="switchView('donate')">ПЛОЩАДКА</span>
-            <span onclick="openAuthModal()">АВТОРИЗАЦИЯ</span>
+            <span onclick="switchView('donate')">МАГАЗИН</span>
+            <span onclick="openAuthModal()">ВОЙТИ В АККАУНТ</span>
           </div>
         </div>
       </div>
@@ -212,57 +175,46 @@
 
   <section class="stats-strip">
     <div class="stats-grid">
-      <div class="stat-item">
-        <small>GAME COORDINATOR</small>
-        <strong class="online-dot">● В сети</strong>
-      </div>
-      <div class="stat-item">
-        <small>ИГРОКОВ ОНЛАЙН</small>
-        <strong id="statPlayers">142</strong>
-      </div>
-      <div class="stat-item">
-        <small>СЕРВЕРОВ ОНЛАЙН</small>
-        <strong id="statServers">1</strong>
-      </div>
+      <div class="stat-item"><small>СЕРВЕРЫ TEARS_OS</small><strong class="online-dot" id="statCoord">● В сети</strong></div>
+      <div class="stat-item"><small>ИГРОКОВ В КОМНАТАХ</small><strong id="statPlayers">0</strong></div>
+      <div class="stat-item"><small>АКТИВНЫХ КОМНАТ</small><strong id="statServers">0</strong></div>
     </div>
   </section>
 </div>
 
-<!-- 2. МОЙ ПРОФИЛЬ -->
 <div class="view" id="view-profile">
   <div class="container">
     <div class="prof-top">
-      <div class="avatar-lg" id="profAvatar">G</div>
+      <div class="avatar-lg" id="profAvatar">T</div>
       <div>
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
           <h2 style="font-size:28px; font-weight:900;" id="profNick">Игрок</h2>
-          <span class="badge">● ЮЗЕР</span>
+          <span class="badge">● ИГРОК OBT</span>
           <span class="badge">● ВЫ</span>
         </div>
-        <div style="font-size:13px; color:var(--green);">● В сети · Портал Tears Gilla</div>
+        <div style="font-size:13px; color:var(--green);">● Профиль привязан к TearsOS</div>
       </div>
     </div>
 
     <div class="stat-cards">
       <div class="card"><small style="color:var(--muted); font-size:11px; font-weight:700;">PLAYER ID</small><div style="font-size:22px; font-weight:800; margin-top:6px;" id="profId">---</div></div>
       <div class="card"><small style="color:var(--muted); font-size:11px; font-weight:700;">УРОВЕНЬ</small><div style="font-size:22px; font-weight:800; margin-top:6px;" id="profLvl">1</div></div>
-      <div class="card"><small style="color:var(--muted); font-size:11px; font-weight:700;">РЕЙТИНГ ELO</small><div style="font-size:22px; font-weight:800; margin-top:6px;">1 400</div></div>
+      <div class="card"><small style="color:var(--muted); font-size:11px; font-weight:700;">ВЕРСИЯ КЛИЕНТА</small><div style="font-size:22px; font-weight:800; margin-top:6px;">OBT 0.1</div></div>
     </div>
 
     <div class="sec-head">ИНФОРМАЦИЯ ПРОФИЛЯ</div>
     <div class="card" style="display:flex; flex-direction:column; gap:14px;">
-      <div><small style="color:var(--muted); font-size:11px;"># GAME ID64</small><div style="font-weight:700;" id="profIdFull">---</div></div>
-      <div><small style="color:var(--muted); font-size:11px;">СТАТУС</small><div style="font-weight:700; color:var(--green);">Участник Tears Gilla · Аккаунт подключён</div></div>
+      <div><small style="color:var(--muted); font-size:11px;"># УНИКАЛЬНЫЙ ID АККАУНТА</small><div style="font-weight:700;" id="profIdFull">---</div></div>
+      <div><small style="color:var(--muted); font-size:11px;">СТАТУС</small><div style="font-weight:700; color:var(--green);">Участник TEARS · Готов к получению наград</div></div>
     </div>
   </div>
 </div>
 
-<!-- 3. ДОНАТ И ТОРГОВАЯ ПЛОЩАДКА -->
 <div class="view" id="view-donate">
   <div class="container">
-    <div class="eyebrow">TEARS MARKET · DONATE</div>
-    <h2 style="font-size:32px; font-weight:900; margin-bottom:8px;">Торговая площадка и донат</h2>
-    <p style="color:var(--muted); font-size:14px; margin-bottom:24px;">Укажите Player ID из компьютера TearsOS в игре, чтобы получить персональный код активации после оплаты.</p>
+    <div class="eyebrow">TEARS · ДОНАТ И ПРИВИЛЕГИИ</div>
+    <h2 style="font-size:32px; font-weight:900; margin-bottom:8px;">Магазин игровых наборов</h2>
+    <p style="color:var(--muted); font-size:14px; margin-bottom:24px;">Укажите Player ID из компьютера TearsOS в игре. Монеты можно покупать повторно неограниченное количество раз.</p>
 
     <div class="card" style="margin-bottom:24px;">
       <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:10px;">ШАГ 1 // PLAYER ID ПОЛУЧАТЕЛЯ</div>
@@ -272,7 +224,7 @@
       </div>
       <div id="donateVerifiedBox" style="display:none; margin-top:14px; padding:12px 16px; background:#11161f; border-radius:8px; border:1px solid rgba(34,197,94,0.4); justify-content:space-between; align-items:center;">
         <div><span style="color:var(--muted); font-size:12px;">ПОЛУЧАТЕЛЬ: </span><strong id="donateTargetNick">---</strong></div>
-        <span style="color:var(--green); font-size:12px; font-weight:700;">● ПОДТВЕРЖДЁН</span>
+        <span style="color:var(--green); font-size:12px; font-weight:700;">● НАЙДЕН В БАЗЕ</span>
       </div>
     </div>
 
@@ -293,7 +245,7 @@
         <div>
           <div class="rarity-line" style="background:#38bdf8;"></div>
           <h3 style="font-size:16px; margin-bottom:6px;">5 000 Игровых монет</h3>
-          <p style="font-size:13px; color:var(--muted); margin-bottom:18px;">Мгновенное пополнение баланса для покупки цветов меха и вещей в гардеробе.</p>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:18px;">Пополнение баланса для покупки цветов и предметов в гардеробе TearsOS.</p>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <strong style="font-size:18px;">99 ₽</strong>
@@ -305,7 +257,7 @@
         <div>
           <div class="rarity-line" style="background:#a855f7;"></div>
           <h3 style="font-size:16px; margin-bottom:6px;">30 000 Игровых монет</h3>
-          <p style="font-size:13px; color:var(--muted); margin-bottom:18px;">Максимальный пак валюты для полного открытия гардероба и редких предметов.</p>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:18px;">Максимальный набор игровой валюты с мгновенной выдачей кода активации.</p>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <strong style="font-size:18px;">399 ₽</strong>
@@ -315,11 +267,10 @@
     </div>
   </div>
 </div>
-<!-- МОДАЛКА АВТОРИЗАЦИИ -->
 <div class="modal" id="authModal">
   <div class="modal-card">
-    <h3 style="margin-bottom:6px;">Вход в портал TEARS GILLA</h3>
-    <p style="font-size:12px; color:var(--muted); margin-bottom:16px;">Введите логин, пароль и ваш Player ID из игры (если аккаунта нет — он создастся автоматически).</p>
+    <h3 style="margin-bottom:6px;">Вход в портал TEARS</h3>
+    <p style="font-size:12px; color:var(--muted); margin-bottom:16px;">Введите логин, пароль и Player ID из игры (новый аккаунт создастся автоматически).</p>
     <div style="display:flex; flex-direction:column; gap:10px;">
       <input class="field" type="text" id="loginField" autocomplete="off" placeholder="Ваш логин">
       <input class="field" type="password" id="passField" autocomplete="off" placeholder="Пароль">
@@ -330,12 +281,11 @@
   </div>
 </div>
 
-<!-- МОДАЛКА ВЫДАЧИ ПРОМОКОДА -->
 <div class="modal" id="promoModal">
   <div class="modal-card" style="text-align:center;">
-    <h3 style="color:var(--green); margin-bottom:8px;">✓ Оплата подтверждена</h3>
+    <h3 style="color:var(--green); margin-bottom:8px;">✓ Код сформирован</h3>
     <p style="font-size:13px; color:var(--muted);">Активируйте этот код в игре на ПК (TearsOS). Привязан к ID получателя.</p>
-    <div id="finalPromoText" style="background:#0d1117; border:1px dashed var(--green); color:var(--green); font-family:monospace; font-size:20px; font-weight:800; padding:14px; margin:16px 0; border-radius:8px; user-select:all;">---</div>
+    <div id="finalPromoText" style="background:#0d1117; border:1px dashed var(--green); color:var(--green); font-family:monospace; font-size:18px; font-weight:800; padding:14px; margin:16px 0; border-radius:8px; user-select:all;">---</div>
     <button class="btn-primary" style="width:100%;" onclick="closeModals()">ЗАКРЫТЬ</button>
   </div>
 </div>
@@ -354,27 +304,14 @@
   }
 
   function toggleDropdown() {
-    const u = localStorage.getItem("tears_portal_user");
-    if (!u) return openAuthModal();
+    if (!localStorage.getItem("tears_portal_user")) return openAuthModal();
     document.getElementById("userDropdown").classList.toggle("open");
   }
 
-  function toggleMegaMenu() {
-    document.getElementById("megaMenu").classList.toggle("open");
-  }
-
-  function openAuthModal() {
-    document.getElementById("userDropdown").classList.remove("open");
-    document.getElementById("authModal").classList.add("open");
-  }
-
-  function closeModals() {
-    document.querySelectorAll(".modal").forEach(m => m.classList.remove("open"));
-  }
-
-  function downloadClient() {
-    alert("Скоро здесь будет прямая ссылка на скачивание OBT-сборки Tears Gilla VR!");
-  }
+  function toggleMegaMenu() { document.getElementById("megaMenu").classList.toggle("open"); }
+  function openAuthModal() { document.getElementById("userDropdown").classList.remove("open"); document.getElementById("authModal").classList.add("open"); }
+  function closeModals() { document.querySelectorAll(".modal").forEach(m => m.classList.remove("open")); }
+  function downloadClient() { alert("Скоро здесь будет прямая ссылка на скачивание OBT-сборки TEARS!"); }
 
   async function submitSiteAuth() {
     const login = document.getElementById("loginField").value.trim();
@@ -383,8 +320,7 @@
     if (!login || !password) return alert("Введите логин и пароль!");
 
     const res = await fetch(`${CLOUDFLARE_URL.replace(/\/$/, "")}/auth`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
+      method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ login, password, player_id })
     });
     const data = await res.json();
@@ -395,10 +331,7 @@
     renderUserUI();
   }
 
-  function logoutUser() {
-    localStorage.removeItem("tears_portal_user");
-    location.reload();
-  }
+  function logoutUser() { localStorage.removeItem("tears_portal_user"); location.reload(); }
 
   function renderUserUI() {
     const raw = localStorage.getItem("tears_portal_user");
@@ -411,7 +344,6 @@
     document.getElementById("heroAuthSub").innerText = "ВЫ ВОШЛИ КАК";
     document.getElementById("heroAuthNick").innerText = u.login.toUpperCase();
     document.getElementById("heroAvatar").innerText = letter;
-
     document.getElementById("profNick").innerText = u.login;
     document.getElementById("profAvatar").innerText = letter;
     document.getElementById("profId").innerText = u.player_id;
@@ -435,10 +367,12 @@
 
   async function buyDonateItem(itemId) {
     if (!verifiedDonateId) return;
-    const raw = new TextEncoder().encode(verifiedDonateId + itemId.toUpperCase() + PROMO_SECRET);
+    const cleanItem = itemId.toUpperCase();
+    const orderId = Math.floor(1000 + Math.random() * 9000).toString();
+    const raw = new TextEncoder().encode(verifiedDonateId + cleanItem + orderId + PROMO_SECRET);
     const buf = await crypto.subtle.digest("SHA-256", raw);
     const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-    document.getElementById("finalPromoText").innerText = `${itemId.toUpperCase()}-${hex.slice(0, 10).toUpperCase()}`;
+    document.getElementById("finalPromoText").innerText = `${cleanItem}-${orderId}-${hex.slice(0, 10).toUpperCase()}`;
     document.getElementById("promoModal").classList.add("open");
   }
 
@@ -450,14 +384,18 @@
         if (Array.isArray(list)) {
           document.getElementById("statServers").innerText = list.length;
           const totalP = list.reduce((sum, r) => sum + (Number(r.players) || 1), 0);
-          if (totalP > 0) document.getElementById("statPlayers").innerText = totalP;
+          document.getElementById("statPlayers").innerText = totalP;
         }
       }
-    } catch (e) {}
+    } catch (e) {
+      document.getElementById("statCoord").innerText = "● Офлайн";
+      document.getElementById("statCoord").style.color = "#ef4444";
+    }
   }
 
   renderUserUI();
   loadLiveStats();
+  setInterval(loadLiveStats, 15000);
 </script>
 </body>
 </html>
