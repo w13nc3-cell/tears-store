@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROJECT // 446 — TEARS STORE</title>
+<style>
+  @import url('https://googleapis.com');
+  :root {
+    --bg: #07080a; --panel: #0e1015; --border: #232832;
+    --accent: #f59e0b; --green: #22c55e; --red: #ef4444; --text: #e5e7eb; --muted: #6b7280;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'JetBrains Mono', monospace; }
+  body {
+    background: var(--bg); color: var(--text);
+    background-image: linear-gradient(rgba(245,158,11,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(245,158,11,0.03) 1px, transparent 1px);
+    background-size: 32px 32px; min-height: 100vh; padding: 24px 16px; display: flex; justify-content: center;
+  }
+  .wrap { width: 100%; max-width: 980px; }
+  header {
+    background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; flex-wrap: wrap; gap: 12px;
+  }
+  .brand { font-size: 20px; font-weight: 800; letter-spacing: 2px; }
+  .brand span { color: var(--accent); }
+  .user-pill { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+  .box { background: var(--panel); border: 1px solid var(--border); padding: 22px; margin-bottom: 22px; }
+  .box-title { font-size: 13px; color: var(--accent); font-weight: 700; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  input {
+    flex: 1; min-width: 180px; background: #050608; border: 1px solid var(--border);
+    color: #fff; padding: 13px 15px; font-size: 15px; outline: none;
+  }
+  input:focus { border-color: var(--accent); }
+  button {
+    background: var(--accent); color: #000; border: none; padding: 13px 22px;
+    font-weight: 800; font-size: 14px; cursor: pointer; text-transform: uppercase;
+  }
+  button.sec { background: #1c212b; color: #fff; border: 1px solid var(--border); }
+  button:disabled { background: #22262e; color: #555; cursor: not-allowed; }
+  .found-bar {
+    margin-top: 14px; padding: 14px; background: #090b0e; border: 1px dashed var(--green);
+    display: none; justify-content: space-between; align-items: center;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); padding: 22px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card h3 { font-size: 17px; color: #fff; margin-bottom: 8px; }
+  .card p { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 18px; }
+  .card-foot { display: flex; justify-content: space-between; align-items: center; }
+  .price { font-size: 18px; font-weight: 800; color: var(--accent); }
+  .modal {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88);
+    align-items: center; justify-content: center; padding: 16px; z-index: 50;
+  }
+  .modal-box { background: var(--panel); border: 2px solid var(--accent); padding: 26px; max-width: 440px; width: 100%; }
+  .code-out {
+    background: #040507; border: 1px solid var(--green); color: var(--green);
+    font-size: 20px; font-weight: 800; padding: 14px; margin: 16px 0; text-align: center; user-select: all;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">PROJECT <span>// 446</span> TERMINAL</div>
+    <div class="user-pill" id="headerUser">
+      <span style="color:var(--muted);">НЕ АВТОРИЗОВАН</span>
+      <button class="sec" onclick="openAuth()">ВОЙТИ / РЕГИСТРАЦИЯ</button>
+    </div>
+  </header>
+
+  <div class="box">
+    <div class="box-title">// УКАЖИТЕ PLAYER ID ПОЛУЧАТЕЛЯ ДОНАТА</div>
+    <div class="row">
+      <input type="text" id="targetId" autocomplete="off" placeholder="Введите ID из TearsOS (например: 563529)">
+      <button onclick="lookupPlayer()">НАЙТИ АККАУНТ</button>
+    </div>
+    <div class="found-bar" id="foundBar">
+      <div>
+        <span style="font-size:12px; color:var(--muted);">ПОЛУЧАТЕЛЬ: </span>
+        <strong id="foundNick" style="color:#fff; font-size:16px;">---</strong>
+      </div>
+      <span id="foundLvl" style="color:var(--green); font-size:13px;">LVL 1</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div>
+        <h3>[VIP] СТАТУС НАВСЕГДА</h3>
+        <p>Золотой пиксельный тег [VIP] над головой в мультиплеере и доступ к эксклюзивным предметам.</p>
+      </div>
+      <div class="card-foot">
+        <span class="price">149 ₽</span>
+        <button class="buy" disabled onclick="buyItem('VIP')">КУПИТЬ</button>
+      </div>
+    </div>
+    <div class="card">
+      <div>
+        <h3>5 000 МОНЕТ</h3>
+        <p>Пополнение баланса в TearsOS для покупки цветов меха и вещей в гардеробе.</p>
+      </div>
+      <div class="card-foot">
+        <span class="price">99 ₽</span>
+        <button class="buy" disabled onclick="buyItem('COINS5000')">КУПИТЬ</button>
+      </div>
+    </div>
+    <div class="card">
+      <div>
+        <h3>30 000 МОНЕТ</h3>
+        <p>Максимальный пак игровой валюты с мгновенной выдачей кода после оплаты.</p>
+      </div>
+      <div class="card-foot">
+        <span class="price">399 ₽</span>
+        <button class="buy" disabled onclick="buyItem('COINS30000')">КУПИТЬ</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal" id="authModal">
+  <div class="modal-box">
+    <div class="box-title">// АВТОРИЗАЦИЯ В СИСТЕМЕ</div>
+    <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">Если аккаунта ещё нет — он создастся автоматически.</p>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <input type="text" id="authLogin" autocomplete="off" placeholder="Логин">
+      <input type="password" id="authPass" autocomplete="off" placeholder="Пароль">
+      <input type="text" id="authPid" autocomplete="off" placeholder="Ваш Player ID из игры">
+      <button onclick="submitAuth()">ПРОДОЛЖИТЬ</button>
+      <button class="sec" onclick="document.getElementById('authModal').style.display='none'">ОТМЕНА</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="promoModal">
+  <div class="modal-box" style="text-align:center;">
+    <div class="box-title" style="color:var(--green);">// ТРАНЗАКЦИЯ ВЫПОЛНЕНА</div>
+    <p style="font-size:12px; color:var(--muted);">Введите этот код в игре на ПК (TearsOS). Привязан к ID получателя.</p>
+    <div class="code-out" id="promoOut">---</div>
+    <button onclick="document.getElementById('promoModal').style.display='none'">ГОТОВО</button>
+  </div>
+</div>
+
+<script>
+  const CLOUDFLARE_URL = "https://tears-master.w13nc3.workers.dev";
+  const PROMO_SECRET = "Tears2026";
+  let verifiedTargetId = "";
+
+  function initSession() {
+    const saved = localStorage.getItem("p446_user");
+    if (saved) {
+      const u = JSON.parse(saved);
+      document.getElementById("headerUser").innerHTML =
+        `<span style="color:var(--green);">● ${u.login} (ID: ${u.player_id})</span>` +
+        `<button class="sec" onclick="logout()">ВЫЙТИ</button>`;
+      document.getElementById("targetId").value = u.player_id;
+    }
+  }
+
+  function openAuth() { document.getElementById("authModal").style.display = "flex"; }
+  function logout() { localStorage.removeItem("p446_user"); location.reload(); }
+
+  async function submitAuth() {
+    const login = document.getElementById("authLogin").value.trim();
+    const password = document.getElementById("authPass").value.trim();
+    const player_id = document.getElementById("authPid").value.trim();
+    if (!login || !password) return alert("Введите логин и пароль!");
+
+    const res = await fetch(`${CLOUDFLARE_URL.replace(/\/$/, "")}/auth`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ login, password, player_id })
+    });
+    const data = await res.json();
+    if (!data.ok) return alert(data.error || "Ошибка входа");
+
+    localStorage.setItem("p446_user", JSON.stringify(data.account));
+    document.getElementById("authModal").style.display = "none";
+    initSession();
+    lookupPlayer();
+  }
+
+  async function lookupPlayer() {
+    const id = document.getElementById("targetId").value.trim();
+    if (!id) return alert("Введите Player ID!");
+
+    const res = await fetch(`${CLOUDFLARE_URL.replace(/\/$/, "")}/profile?id=${encodeURIComponent(id)}`);
+    if (!res.ok) return alert("Игрок с таким ID не найден! Откройте ПК в игре хотя бы 1 раз.");
+    const data = await res.json();
+
+    verifiedTargetId = id;
+    document.getElementById("foundNick").innerText = data.account.nickname;
+    document.getElementById("foundLvl").innerText = "УРОВЕНЬ " + (data.account.level || 1);
+    document.getElementById("foundBar").style.display = "flex";
+    document.querySelectorAll(".buy").forEach(b => b.disabled = false);
+  }
+
+  async function buyItem(itemId) {
+    if (!verifiedTargetId) return;
+    const raw = new TextEncoder().encode(verifiedTargetId + itemId.toUpperCase() + PROMO_SECRET);
+    const buf = await crypto.subtle.digest("SHA-256", raw);
+    const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    document.getElementById("promoOut").innerText = `${itemId.toUpperCase()}-${hex.slice(0, 10).toUpperCase()}`;
+    document.getElementById("promoModal").style.display = "flex";
+  }
+
+  initSession();
+</script>
+</body>
+</html>
