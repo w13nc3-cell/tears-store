@@ -73,7 +73,6 @@
     font-weight: 700; font-size: 13px; letter-spacing: 0.5px; cursor: pointer; text-transform: uppercase;
   }
   .btn-primary:hover { background: var(--blue-hover); }
-  .btn-primary:disabled { background: #262f3d; color: #5c6778; cursor: not-allowed; }
   .btn-ghost { background: none; border: none; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; text-transform: uppercase; }
   .btn-ghost:hover { color: var(--blue); }
 
@@ -96,10 +95,6 @@
   }
   .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; background: rgba(29,155,240,0.15); color: var(--blue); border: 1px solid rgba(29,155,240,0.3); }
   .stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
-  .shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-  .item-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
-  .item-card:hover { background: var(--bg-card-hover); border-color: rgba(29,155,240,0.4); }
-  .rarity-line { height: 3px; border-radius: 2px; margin-bottom: 14px; background: var(--blue); }
   input.field { background: #0d1117; border: 1px solid var(--border); color: #fff; padding: 12px 14px; border-radius: 6px; font-size: 14px; outline: none; width: 100%; }
   input.field:focus { border-color: var(--blue); }
 
@@ -198,72 +193,25 @@
 
     <div class="stat-cards">
       <div class="card"><small style="color:var(--muted); font-size:11px; font-weight:700;">PLAYER ID</small><div style="font-size:22px; font-weight:800; margin-top:6px;" id="profId">---</div></div>
-      <div class="card"><small style="color:var(--muted); font-size:11px; font-weight:700;">УРОВЕНЬ</small><div style="font-size:22px; font-weight:800; margin-top:6px;" id="profLvl">1</div></div>
+      <div class="card"><small style="color:var(--muted); font-size:11px; font-weight:700;">УРОВЕНЬ</small><div style="font-size:22px; font-weight:800; margin-top:6px;">1</div></div>
       <div class="card"><small style="color:var(--muted); font-size:11px; font-weight:700;">ВЕРСИЯ КЛИЕНТА</small><div style="font-size:22px; font-weight:800; margin-top:6px;">OBT 0.1</div></div>
     </div>
 
     <div class="sec-head">ИНФОРМАЦИЯ ПРОФИЛЯ</div>
     <div class="card" style="display:flex; flex-direction:column; gap:14px;">
       <div><small style="color:var(--muted); font-size:11px;"># УНИКАЛЬНЫЙ ID АККАУНТА</small><div style="font-weight:700;" id="profIdFull">---</div></div>
-      <div><small style="color:var(--muted); font-size:11px;">СТАТУС</small><div style="font-weight:700; color:var(--green);">Участник TEARS · Готов к получению наград</div></div>
+      <div><small style="color:var(--muted); font-size:11px;">СТАТУС</small><div style="font-weight:700; color:var(--green);">Участник TEARS · Аккаунт подключён</div></div>
     </div>
   </div>
 </div>
 
 <div class="view" id="view-donate">
   <div class="container">
-    <div class="eyebrow">TEARS · ДОНАТ И ПРИВИЛЕГИИ</div>
-    <h2 style="font-size:32px; font-weight:900; margin-bottom:8px;">Магазин игровых наборов</h2>
-    <p style="color:var(--muted); font-size:14px; margin-bottom:24px;">Укажите Player ID из компьютера TearsOS в игре. Монеты можно покупать повторно неограниченное количество раз.</p>
-
-    <div class="card" style="margin-bottom:24px;">
-      <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:10px;">ШАГ 1 // PLAYER ID ПОЛУЧАТЕЛЯ</div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <input class="field" style="flex:1; min-width:200px;" type="text" id="donateIdInput" autocomplete="off" placeholder="Введите ID из игры (например: 563529)">
-        <button class="btn-primary" onclick="verifyDonateTarget()">ПРОВЕРИТЬ АККАУНТ</button>
-      </div>
-      <div id="donateVerifiedBox" style="display:none; margin-top:14px; padding:12px 16px; background:#11161f; border-radius:8px; border:1px solid rgba(34,197,94,0.4); justify-content:space-between; align-items:center;">
-        <div><span style="color:var(--muted); font-size:12px;">ПОЛУЧАТЕЛЬ: </span><strong id="donateTargetNick">---</strong></div>
-        <span style="color:var(--green); font-size:12px; font-weight:700;">● НАЙДЕН В БАЗЕ</span>
-      </div>
-    </div>
-
-    <div class="shop-grid">
-      <div class="item-card">
-        <div>
-          <div class="rarity-line" style="background:var(--gold);"></div>
-          <h3 style="font-size:16px; margin-bottom:6px;">★ [VIP] Статус навсегда</h3>
-          <p style="font-size:13px; color:var(--muted); margin-bottom:18px;">Золотой пиксельный тег [VIP] над головой в мультиплеере и привилегии в TearsOS.</p>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong style="font-size:18px;">149 ₽</strong>
-          <button class="btn-primary buy-action" disabled onclick="buyDonateItem('VIP')">КУПИТЬ</button>
-        </div>
-      </div>
-
-      <div class="item-card">
-        <div>
-          <div class="rarity-line" style="background:#38bdf8;"></div>
-          <h3 style="font-size:16px; margin-bottom:6px;">5 000 Игровых монет</h3>
-          <p style="font-size:13px; color:var(--muted); margin-bottom:18px;">Пополнение баланса для покупки цветов и предметов в гардеробе TearsOS.</p>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong style="font-size:18px;">99 ₽</strong>
-          <button class="btn-primary buy-action" disabled onclick="buyDonateItem('COINS5000')">КУПИТЬ</button>
-        </div>
-      </div>
-
-      <div class="item-card">
-        <div>
-          <div class="rarity-line" style="background:#a855f7;"></div>
-          <h3 style="font-size:16px; margin-bottom:6px;">30 000 Игровых монет</h3>
-          <p style="font-size:13px; color:var(--muted); margin-bottom:18px;">Максимальный набор игровой валюты с мгновенной выдачей кода активации.</p>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong style="font-size:18px;">399 ₽</strong>
-          <button class="btn-primary buy-action" disabled onclick="buyDonateItem('COINS30000')">КУПИТЬ</button>
-        </div>
-      </div>
+    <div class="eyebrow">TEARS · МАГАЗИН И ДОНАТ</div>
+    <h2 style="font-size:32px; font-weight:900; margin-bottom:14px;">Донат через сайт временно закрыт</h2>
+    <div class="card" style="border-left: 4px solid var(--gold); max-width: 620px;">
+      <p style="font-size:15px; color:var(--text); margin-bottom:8px; font-weight:700;">⏳ Приём платежей на сайте отключён на время ОБТ.</p>
+      <p style="font-size:13px; color:var(--muted); line-height:1.6;">Пополнение баланса, покупка наборов монет и статуса [VIP] скоро откроются через официального Telegram-бота.</p>
     </div>
   </div>
 </div>
@@ -281,19 +229,8 @@
   </div>
 </div>
 
-<div class="modal" id="promoModal">
-  <div class="modal-card" style="text-align:center;">
-    <h3 style="color:var(--green); margin-bottom:8px;">✓ Код сформирован</h3>
-    <p style="font-size:13px; color:var(--muted);">Активируйте этот код в игре на ПК (TearsOS). Привязан к ID получателя.</p>
-    <div id="finalPromoText" style="background:#0d1117; border:1px dashed var(--green); color:var(--green); font-family:monospace; font-size:18px; font-weight:800; padding:14px; margin:16px 0; border-radius:8px; user-select:all;">---</div>
-    <button class="btn-primary" style="width:100%;" onclick="closeModals()">ЗАКРЫТЬ</button>
-  </div>
-</div>
-
 <script>
   const CLOUDFLARE_URL = "https://tears-master.w13nc3.workers.dev";
-  const PROMO_SECRET = "Tears2026";
-  let verifiedDonateId = "";
 
   function switchView(name) {
     document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
@@ -348,32 +285,6 @@
     document.getElementById("profAvatar").innerText = letter;
     document.getElementById("profId").innerText = u.player_id;
     document.getElementById("profIdFull").innerText = u.player_id;
-    document.getElementById("donateIdInput").value = u.player_id;
-  }
-
-  async function verifyDonateTarget() {
-    const id = document.getElementById("donateIdInput").value.trim();
-    if (!id) return alert("Введите Player ID из игры!");
-
-    const res = await fetch(`${CLOUDFLARE_URL.replace(/\/$/, "")}/profile?id=${encodeURIComponent(id)}`);
-    if (!res.ok) return alert("Игрок с таким ID не найден! Откройте ПК в игре хотя бы один раз.");
-    const data = await res.json();
-
-    verifiedDonateId = id;
-    document.getElementById("donateTargetNick").innerText = `${data.account.nickname} (LVL ${data.account.level || 1})`;
-    document.getElementById("donateVerifiedBox").style.display = "flex";
-    document.querySelectorAll(".buy-action").forEach(b => b.disabled = false);
-  }
-
-  async function buyDonateItem(itemId) {
-    if (!verifiedDonateId) return;
-    const cleanItem = itemId.toUpperCase();
-    const orderId = Math.floor(1000 + Math.random() * 9000).toString();
-    const raw = new TextEncoder().encode(verifiedDonateId + cleanItem + orderId + PROMO_SECRET);
-    const buf = await crypto.subtle.digest("SHA-256", raw);
-    const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-    document.getElementById("finalPromoText").innerText = `${cleanItem}-${orderId}-${hex.slice(0, 10).toUpperCase()}`;
-    document.getElementById("promoModal").classList.add("open");
   }
 
   async function loadLiveStats() {
